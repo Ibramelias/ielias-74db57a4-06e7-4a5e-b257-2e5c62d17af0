@@ -20,7 +20,7 @@ export class TasksService {
     if (!org) return [];
 
     const ids = [organizationId];
-    // include parent or children (2-level hierarchy)
+    // 2-level hierarchy - add parent or children
     if (org.parentId) {
       ids.push(org.parentId);
     } else {
@@ -73,7 +73,7 @@ export class TasksService {
     const task = await this.taskRepo.findOne({
       where: { id, organizationId: In(orgIds) },
     });
-    if (!task) throw new NotFoundException('Task not found');
+    if (!task) throw new NotFoundException('task not found');
     return task;
   }
 

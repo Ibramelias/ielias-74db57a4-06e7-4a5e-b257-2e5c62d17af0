@@ -10,15 +10,25 @@
         "outputPath": "dist/apps/dashboard",
         "index": "apps/dashboard/src/index.html",
         "main": "apps/dashboard/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "apps/dashboard/tsconfig.app.json",
         "assets": [],
-        "styles": ["apps/dashboard/src/styles.css"],
+        "styles": [
+          "apps/dashboard/src/styles.css"
+        ],
         "scripts": []
       },
       "configurations": {
         "production": {
-          "budgets": [{"type": "initial", "maximumWarning": "500kb", "maximumError": "1mb"}],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            }
+          ],
           "outputHashing": "all"
         },
         "development": {
@@ -32,10 +42,26 @@
     "serve": {
       "executor": "@nx/angular:dev-server",
       "configurations": {
-        "production": { "buildTarget": "dashboard:build:production" },
-        "development": { "buildTarget": "dashboard:build:development" }
+        "production": {
+          "buildTarget": "dashboard:build:production"
+        },
+        "development": {
+          "buildTarget": "dashboard:build:development"
+        }
       },
       "defaultConfiguration": "development"
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "main": "apps/dashboard/src/test.ts",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "apps/dashboard/tsconfig.spec.json",
+        "karmaConfig": "apps/dashboard/karma.conf.js"
+      }
     }
   },
   "tags": []

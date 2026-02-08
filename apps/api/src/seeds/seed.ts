@@ -19,12 +19,12 @@ async function seed() {
   const userRepo = dataSource.getRepository(User);
   const taskRepo = dataSource.getRepository(Task);
 
-  // Create root org and child org
+  // root + child org
   let rootOrg = await orgRepo.findOne({ where: { name: 'Acme Corp' } });
   if (!rootOrg) {
     rootOrg = orgRepo.create({ name: 'Acme Corp', parentId: null });
     rootOrg = await orgRepo.save(rootOrg);
-    console.log('created root org');
+    console.log('root org created');
   }
 
   let childOrg = await orgRepo.findOne({ where: { name: 'Acme Engineering' } });
@@ -90,7 +90,7 @@ async function seed() {
           createdById: owner.id,
         }),
       ]);
-      console.log('added sample tasks');
+      console.log('sample tasks added');
     }
   }
 

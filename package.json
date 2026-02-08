@@ -7,7 +7,11 @@
     "api:seed": "ts-node -r tsconfig-paths/register apps/api/src/seeds/seed.ts",
     "dashboard:serve": "npx nx serve dashboard",
     "start:api": "npm run api:serve",
-    "start:dashboard": "npm run dashboard:serve"
+    "start:dashboard": "npm run dashboard:serve",
+    "test": "jest",
+    "test:api": "jest --projects apps/api",
+    "test:auth": "jest --projects libs/auth",
+    "test:dashboard": "nx run dashboard:test"
   },
   "private": true,
   "dependencies": {
@@ -57,6 +61,14 @@
     "@types/passport-jwt": "^4.0.1",
     "@types/passport-local": "^1.0.38",
     "nx": "22.4.5",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/jest": "^29.5.0",
+    "karma": "^6.4.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine-html-reporter": "^2.1.0",
     "typescript": "~5.4.5"
   }
 }

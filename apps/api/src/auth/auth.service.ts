@@ -19,10 +19,9 @@ export class AuthService {
       where: { email },
       select: ['id', 'email', 'passwordHash', 'organizationId', 'role'],
     });
-    if (user && (await bcrypt.compare(password, user.passwordHash))) {
-      return user;
-    }
-    return null;
+    if (!user) return null;
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    return ok ? user : null;
   }
 
   async login(user: User) {

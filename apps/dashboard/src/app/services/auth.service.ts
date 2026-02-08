@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 
-// todo: move to env
+// TODO move to env
 const API = 'http://localhost:3333';
 const TOKEN_KEY = 'task_mgmt_token';
 const USER_KEY = 'task_mgmt_user';

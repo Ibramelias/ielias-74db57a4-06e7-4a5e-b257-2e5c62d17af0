@@ -27,7 +27,8 @@ export class AuditService {
       ipAddress: params.ipAddress || '0.0.0.0',
     });
     const saved = await this.auditRepo.save(log);
-    console.log(`audit: ${params.action} - ${params.resourceType}/${params.resourceId}`);
+    // debug - remove in prod
+    console.log(`audit ${params.action} ${params.resourceType}/${params.resourceId}`);
     return saved;
   }
 

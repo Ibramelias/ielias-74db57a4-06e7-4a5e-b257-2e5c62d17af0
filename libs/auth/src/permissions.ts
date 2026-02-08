@@ -8,7 +8,7 @@ export enum Permission {
   AuditLogRead = 'audit:read',
 }
 
-// owner/admin can do everything, viewer is read-only
+// owner + admin get full access, viewer is read-only
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
   [UserRole.Owner]: [
     Permission.TaskCreate,
