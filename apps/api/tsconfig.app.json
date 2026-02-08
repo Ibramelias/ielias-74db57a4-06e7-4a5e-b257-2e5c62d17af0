@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "module": "commonjs",
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../libs/data/src/**/*.ts",
+    "../../libs/auth/src/**/*.ts"
+  ],
+  "exclude": ["node_modules", "**/*.spec.ts"]
+}
